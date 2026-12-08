@@ -3,11 +3,11 @@ import { EventEmitter } from 'node:events';
 export class Ticker extends EventEmitter {
     #timer = null;
 
-    start({ intervalMs = 100, count = 3 } = {}) {
+    start({ intervalMs = 100, count = 3 ,failAt = null } = {}) {
         let n = 0;
         this.#timer = setInterval(() => {
             n++;
-            if (n === null) {
+            if (n === failAt) {
                 this.stop();
                 this.emit('error', new Error(`Tick ${n} failed`));
                 return;
